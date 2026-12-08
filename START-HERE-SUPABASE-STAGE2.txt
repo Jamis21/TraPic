@@ -1,0 +1,32 @@
+TRAPIC — LOCAL SETUP AND SUPABASE AUTH
+=====================================
+
+This project keeps the existing MySQL feature data and uses Supabase Auth for
+registration and login. It includes the original PHP pages, uploads, YOLO
+model, and Python recognition API.
+
+1. Copy .env.example to .env.
+2. Add your real Supabase publishable key to SUPABASE_PUBLISHABLE_KEY.
+   Do not use a Supabase secret/service_role key.
+3. In Supabase Auth URL Configuration, allow http://localhost:8082/** and set
+   the local Site URL to http://localhost:8082.
+4. Review and run (or re-run) supabase-migration/sql/01_profile_creation_trigger.sql
+   in Supabase SQL Editor. It creates the signup trigger and safe profile update
+   policy used by Settings.
+5. From this folder run: docker compose up -d --build
+6. Open http://localhost:8082. phpMyAdmin is at http://localhost:8083.
+
+The PHP app uses Supabase Auth for identity and MySQL for the existing scans,
+posts, comments, likes, and reports. Keep the MySQL db service and dbdata
+volume. Do not run docker compose down -v unless you intend to erase data.
+
+For phone/LAN testing, localhost is not the computer. Set APP_URL to the
+computer's LAN IP and add the same URL to Supabase Redirect URLs.
+
+New signups receive the user role. Promote an admin only from the Supabase
+SQL Editor after the account has been created and confirmed:
+update public.profiles set role='admin' where email='your-admin-email';
+
+Messages and Settings are implemented in this build. A full migration of
+community and scan tables from MySQL to Supabase is not included in this
+compatibility stage.

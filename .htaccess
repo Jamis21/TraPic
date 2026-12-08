@@ -1,0 +1,5 @@
+# block PHP execution inside uploads
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^uploads/.*\.php$ - [F,L]
+</IfModule>
